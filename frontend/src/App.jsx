@@ -202,10 +202,14 @@ export default function App() {
             <div key={i} style={{ display: 'flex', flexDirection: 'column', alignItems: msg.role === 'user' ? 'flex-end' : 'flex-start' }}>
               {msg.role === 'assistant' && <AgentBadge route={msg.agent} />}
               <div style={{
-                maxWidth: '82%', padding: '10px 14px',
+                ...(msg.role === 'assistant'
+                  ? { width: '82%' }
+                  : { maxWidth: '82%', width: 'fit-content' }),
+                padding: '10px 14px',
                 borderRadius: bubbleRadius(msg.role),
                 background: msg.role === 'user' ? 'var(--user-bubble)' : 'var(--assistant-bubble)',
                 fontSize: 14, lineHeight: 1.65, whiteSpace: 'pre-wrap', wordBreak: 'break-word',
+                overflowWrap: 'break-word',
                 border: msg.role === 'assistant' ? '1px solid var(--border)' : 'none',
               }}>
                 {msg.content || (streaming && i === messages.length - 1
