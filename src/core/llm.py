@@ -14,7 +14,7 @@ class OllamaClient:
 
     async def complete(self, messages: list[dict], model: str | None = None) -> str:
         model = model or self.default_model
-        async with httpx.AsyncClient(timeout=60) as client:
+        async with httpx.AsyncClient(timeout=120) as client:
             r = await client.post(
                 f"{self.base_url}/api/chat",
                 json={"model": model, "messages": messages, "stream": False},
